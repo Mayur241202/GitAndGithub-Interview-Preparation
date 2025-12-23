@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git & GitHub Masterclass: Theory & Interview Prep</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Initialize theme from localStorage or system preference
+        (function () {
+            const savedTheme = localStorage.getItem('theme') ||
+                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>🚀 Git & GitHub Interview Masterclass</h1>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text">Dark</span>
+        </button>
+    </header>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('theory')">📚 Theory Guide</button>
+            <button class="tab-btn" onclick="showTab('questions')">❓ 40 Questions</button>
+        </div>
+
+        <!-- THEORY SECTION -->
+        <div id="theory" class="section active">
+            <div class="theory-card">
+                <!-- What is Git -->
+            <section class="topic">
+                <h2>What is Git?</h2>
+                <div class="content">
+                    <p>Git is a <strong>distributed version control system (VCS)</strong> that tracks changes in source code during software development, allowing multiple developers to collaborate without overwriting each other's work. Created by Linus Torvalds in 2005, it enables you to save "snapshots" of your project at specific points in time, so you can revert to previous versions if needed.</p>
+                </div>
+            </section>
+
+            <!-- Core Concepts -->
+            <section class="topic">
+                <h2>Core Concepts</h2>
+                <div class="content">
+                    <p>Understanding these fundamental terms is essential for using Git effectively:</p>
+                    
+                    <h3>Repository (Repo)</h3>
+                    <p><strong>Meaning:</strong> A storage space where your project and its entire history are kept. This can be local (on your computer) or remote (on a server like GitHub).</p>
+                    
+                    <h3>Commit</h3>
+                    <p><strong>Meaning:</strong> A saved snapshot of your project's changes. Each commit has a unique ID (hash) that allows you to track exactly what changed and when.</p>
+                    
+                    <h3>Branch</h3>
+                    <p><strong>Meaning:</strong> A parallel version of your repository. You can create a branch to work on a new feature or fix a bug in isolation without affecting the main codebase.</p>
+                    
+                    <h3>Merge</h3>
+                    <p><strong>Meaning:</strong> The process of taking changes from one branch (like a feature branch) and integrating them into another (like the main branch).</p>
+                </div>
+            </section>
+
+            <!-- Key Features -->
+            <section class="topic">
+                <h2>Key Features of Git</h2>
+                <div class="content">
+                    <h3>Distributed Architecture</h3>
+                    <p>Unlike centralized systems where history is stored only on a single server, Git ensures every developer has a full copy of the project's history on their local machine. This allows for offline work and protects against server failure.</p>
+                    
+                    <h3>Non-Linear Development</h3>
+                    <p>Git excels at branching and merging, enabling thousands of parallel branches to exist simultaneously. This supports complex workflows where many features are developed at once.</p>
+                    
+                    <h3>Data Integrity</h3>
+                    <p>Everything in Git is check-summed (hashed) before storage. It is impossible to change the contents of any file or directory without Git knowing about it, preventing corruption.</p>
+                </div>
+            </section>
+
+            <!-- Distributed Version Control System -->
+            <section class="topic">
+                <h2>Distributed Version Control System</h2>
+                <div class="content">
+                    <p>A <strong>distributed version control system (DVCS)</strong> is a type of version control where every developer has a full copy of the project and its history on their own computer, not just on one central server.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>In a <strong>centralized</strong> system, there is one main server, and everyone must connect to it to see history or commit changes.</p>
+                    <p>In a <strong>distributed</strong> system like Git, every developer's laptop has the full project history, so they can see history, create branches, and commit even without internet.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Understand this basic idea only (local full copy vs single central server). Deeper theory is not needed for most interviews.</p>
+                    
+                    <h3>Why This is Useful</h3>
+                    <ul>
+                        <li>You can work <strong>offline</strong>: you can commit, branch, and view history without network or central server.</li>
+                        <li>There is <strong>no single point of failure</strong>: if one machine or server crashes, other developers still have the complete repository.</li>
+                        <li>It supports <strong>easy branching and merging</strong>, which is one reason Git is very popular.</li>
+                    </ul>
+                    
+                    <p><strong>Depth for fresher:</strong> Know these advantages in one line each; that is usually enough to answer "Why is Git called a distributed VCS?" in interviews.</p>
+                </div>
+            </section>
+
+            <!-- Centralized vs Distributed -->
+            <section class="topic">
+                <h2>Centralized vs Distributed Systems</h2>
+                <div class="content">
+                    <p><strong>Centralized systems</strong> (like SVN) have one main server holding all project history – everyone connects to it for changes. <strong>Distributed architecture</strong> (like Git) gives every developer a full copy of the project on their own computer.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p><strong>Centralized:</strong> Like a single bank vault. All money (code history) is there. You must go to the bank to deposit/withdraw. If bank closes, no work.</p>
+                    <p><strong>Distributed:</strong> Like everyone has their own full bank vault copy. Work offline, then sync later. No single point breaks everything.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know this comparison. Interviews ask "Git centralized ya distributed? Why?" Use bank analogy.</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Centralized (SVN)</th>
+                                <th>Distributed (Git)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>History location</strong></td>
+                                <td>Only central server</td>
+                                <td>Every developer's computer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Offline work</strong></td>
+                                <td>No (needs server)</td>
+                                <td>Yes (local commits)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Server down</strong></td>
+                                <td>All work stops</td>
+                                <td>Continue locally</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Examples</strong></td>
+                                <td>SVN, CVS</td>
+                                <td>Git, Mercurial</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Depth for fresher:</strong> Memorize 3 pros of distributed (offline, no single failure, fast branching). Enough for most questions.</p>
+                </div>
+            </section>
+
+            <!-- Snapshots -->
+            <section class="topic">
+                <h2>What are Snapshots?</h2>
+                <div class="content">
+                    <p>In Git, a snapshot means the state of your whole project at one moment in time. You usually create this snapshot when you make a commit.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>Think of your project like a folder of files. A <strong>snapshot</strong> is like taking a clear photo of that folder at a specific time.</p>
+                    <p>This photo includes all tracked files: their exact content and structure at that moment.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Basic understanding is enough. You just need to know: "Each commit is a snapshot of the project at that time."</p>
+                    
+                    <h3>Why Snapshots are Useful</h3>
+                    <ul>
+                        <li>You can <strong>go back</strong> to an older snapshot if your new changes break something.</li>
+                        <li>Git keeps a <strong>chain of snapshots</strong> (commits), so you can move through your project history and see what changed when.</li>
+                    </ul>
+                    
+                    <p><strong>Depth for fresher:</strong> Be able to say in interviews: "In Git, a commit stores a snapshot of the project, so we can restore or compare any version later."</p>
+                </div>
+            </section>
+
+            <!-- Repository -->
+            <section class="topic">
+                <h2>Repository (Repo)</h2>
+                <div class="content">
+                    <p>A repository (repo) is the place where your project and its full change history are stored. It is like a special folder that Git watches, so it can remember every version of your files over time.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>A repository is a <strong>project folder + history</strong>. It holds your code files and also hidden data about all commits, branches, and previous versions.</p>
+                    <p>In Git, this is created when you run <code>git init</code> in a folder or when you <code>git clone</code> an existing project.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know. You should clearly know that "repo = project + history" and how to create one.</p>
+                    
+                    <h3>Types of Repositories</h3>
+                    <ul>
+                        <li><strong>Local repository:</strong> The repo on your own computer where you write code and commit changes.</li>
+                        <li><strong>Remote repository:</strong> The repo stored on a server (like GitHub, GitLab, Bitbucket) so that you and your team can share code.</li>
+                    </ul>
+                    
+                    <p><strong>Depth for fresher:</strong> Basic idea is enough: local = on your machine, remote = on a server for sharing.</p>
+                    
+                    <h3>How to Imagine It</h3>
+                    <p>Think of a repo as a <strong>notebook</strong> where you write your code on each page, and Git keeps all old pages safely instead of throwing them away.</p>
+                    <p>You can open any old page (old commit) later, because the repo has stored the whole history inside it.</p>
+                </div>
+            </section>
+
+            <!-- Commit -->
+            <section class="topic">
+                <h2>What is a Commit?</h2>
+                <div class="content">
+                    <p>In Git, a commit is like a "save point" in your project. It records a snapshot of the changes you chose, with a small message describing what you did.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>A commit saves the <strong>current snapshot</strong> of your project from the staging area into the repository history.</p>
+                    <p>Each commit has an ID (hash), author, time, and a message like "fixed login bug" so you know what changed.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know. You should clearly understand what a commit is and be able to explain it in one or two lines.</p>
+                    
+                    <h3>How It Works in Steps</h3>
+                    <ol>
+                        <li>You first use <code>git add</code> to choose which changes you want to save (put them in the staging area).</li>
+                        <li>Then <code>git commit -m "message"</code> creates a commit: it captures those staged changes as a snapshot and stores them permanently in the repo history.</li>
+                    </ol>
+                    
+                    <p><strong>Depth for fresher:</strong> Knowing this 2-step flow (<code>git add</code> → <code>git commit</code>) is important for practical work and interviews.</p>
+                    
+                    <h3>Why Commits are Useful</h3>
+                    <ul>
+                        <li>You can go <strong>back</strong> to an old commit if new changes break something, like loading a previous save in a game.</li>
+                        <li>A series of commits forms the <strong>history</strong> of the project, so you can see who changed what and when, using commands like <code>git log</code>.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Branch -->
+            <section class="topic">
+                <h2>What is a Branch?</h2>
+                <div class="content">
+                    <p>A branch in Git is like a separate line of work inside the same project. It lets you try new changes without disturbing the main stable code.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>A <strong>branch</strong> is a pointer to a series of commits (snapshots) that represent one line of development, for example, "main code", "new feature", or "bug fix".</p>
+                    <p>The main branch (often called <code>main</code> or <code>master</code>) holds the stable code, and other branches are copies of this line where you can safely experiment.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know. You should be able to explain in one line: "A branch is a separate line of development, used to work on features or fixes without breaking the main code."</p>
+                    
+                    <h3>Why Branches are Used</h3>
+                    <ul>
+                        <li>You can create a new branch for a <strong>feature</strong> or <strong>bug fix</strong>, do many commits there, and only merge it into the main branch when it is tested and ready.</li>
+                        <li>Multiple people can work on different branches at the same time, so their work does not clash directly in the main branch.</li>
+                    </ul>
+                    
+                    <p><strong>Depth for fresher:</strong> Understand this idea and be ready to give a small example, like: "For login feature, we make a <code>login-feature</code> branch, work there, then merge it into <code>main</code> when done."</p>
+                </div>
+            </section>
+
+            <!-- Merge -->
+            <section class="topic">
+                <h2>What is Merge?</h2>
+                <div class="content">
+                    <p>Merge in Git is the way to combine changes from one branch into another branch. It takes the work done on a separate branch (like a feature) and adds it to the main branch safely.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>After you finish work on a branch (like <code>feature-login</code>), you use <code>git merge feature-login</code> while on the main branch to bring those changes into main.</p>
+                    <p>Git looks at both branches, finds what changed, and mixes them together into one history.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know. Be able to explain: "Merge combines branches so feature work becomes part of main code." Practice the command flow.</p>
+                    
+                    <h3>How Merge Works (Easy Steps)</h3>
+                    <ol>
+                        <li>Switch to the target branch: <code>git checkout main</code>.</li>
+                        <li>Merge the other branch: <code>git merge feature-branch</code>. Git auto-combines if no clashes, or asks you to fix conflicts.</li>
+                        <li>If no problems, main now has the feature code. The feature branch stays separate until you delete it.</li>
+                    </ol>
+                    
+                    <p><strong>Depth for fresher:</strong> Know this 2-step command. Conflicts are common in interviews—basic idea is enough now.</p>
+                    
+                    <h3>Types of Merge</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>When it happens</th>
+                                <th>What Git does</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Fast-forward</strong></td>
+                                <td>Feature branch is ahead in a straight line</td>
+                                <td>Just moves main pointer forward—no new commit</td>
+                            </tr>
+                            <tr>
+                                <td><strong>True merge</strong></td>
+                                <td>Branches split and changed separately</td>
+                                <td>Creates a new "merge commit" joining both histories</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Depth for fresher:</strong> Basic awareness only. Say "fast-forward is simple pointer move; true merge makes a join commit."</p>
+                </div>
+            </section>
+
+            <!-- Feature and Main Branch -->
+            <section class="topic">
+                <h2>Feature Branch and Main Branch</h2>
+                <div class="content">
+                    <p><strong>Main branch</strong> is the primary branch in a Git repository that holds the stable, working version of your project code. It is often named <code>main</code> or <code>master</code> and represents the official codebase ready for production or deployment.</p>
+                    
+                    <p><strong>Feature branch</strong> is a temporary branch created from the main branch to develop a specific new feature, bug fix, or change without affecting the stable main code.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p><strong>Main branch:</strong> Like the "finished house" – always clean, tested, and ready to live in. No broken parts here.</p>
+                    <p><strong>Feature branch:</strong> Like a "construction site next door" – you build a new room (feature) safely, test it, then add it to the house later via merge.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know both. Interviews often ask: "What is main vs feature branch?" Be ready with this house analogy.</p>
+                    
+                    <h3>How They Work Together</h3>
+                    <ol>
+                        <li>Start on <strong>main</strong> (stable code).</li>
+                        <li>Create <strong>feature-login</strong> branch for login work.</li>
+                        <li>Commit changes only on feature-login.</li>
+                        <li>When ready, merge feature-login into main. Delete the feature branch.</li>
+                    </ol>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Branch</th>
+                                <th>Purpose</th>
+                                <th>When to use</th>
+                                <th>Lifespan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Main</strong></td>
+                                <td>Stable production code</td>
+                                <td>Deploy/release</td>
+                                <td>Permanent</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Feature</strong></td>
+                                <td>New work (login, UI, etc.)</td>
+                                <td>Development/testing</td>
+                                <td>Temporary (delete after merge)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Depth for fresher:</strong> Practice this flow (<code>git checkout -b feature-name</code>, work, <code>git merge</code>). Common interview scenario.</p>
+                </div>
+            </section>
+
+            <!-- Main vs Master -->
+            <section class="topic">
+                <h2>Main vs Master</h2>
+                <div class="content">
+                    <p><strong>Main</strong> and <strong>master</strong> are just different names for the same thing: the primary/default branch in a Git repository that holds the stable, production-ready code.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <ul>
+                        <li><strong>Master</strong> was the old default name used by Git for many years (until around 2020).</li>
+                        <li><strong>Main</strong> is the new default name that GitHub and modern Git setups use now, for more neutral language.</li>
+                    </ul>
+                    
+                    <p>They do <strong>exactly the same job</strong> – no technical difference. Most new repos use <code>main</code>.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Basic awareness only. Know: "Main replaced master as default branch name; both mean stable code branch." No deep study needed.</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Master</th>
+                                <th>Main</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>When used</strong></td>
+                                <td>Older Git repos (pre-2020)</td>
+                                <td>New repos (GitHub default since 2020)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Purpose</strong></td>
+                                <td>Stable code</td>
+                                <td>Stable code</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Commands</strong></td>
+                                <td><code>git checkout master</code></td>
+                                <td><code>git checkout main</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Depth for fresher:</strong> If you see <code>master</code> in old tutorials, just treat it as <code>main</code>. Interviews rarely ask this.</p>
+                    
+                    <p>You can rename <code>master</code> to <code>main</code> easily: <code>git branch -m master main</code>.</p>
+                </div>
+            </section>
+
+            <!-- Checksummed -->
+            <section class="topic">
+                <h2>What is Check-summed?</h2>
+                <div class="content">
+                    <p>In Git, "check-summed" (or checksum) means Git creates a unique digital fingerprint for every file, commit, and piece of data using a math formula called SHA-1 hash. This fingerprint ensures nothing gets corrupted or changed secretly.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>Think of it like a <strong>unique barcode</strong> on every item in your project. If even one letter changes in a file, the barcode changes completely.</p>
+                    <p>Git stores this barcode with every snapshot, so it can always verify: "Is this file exactly the same as when I saved it?"</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Basic awareness only. Know: "Git uses checksums (hashes) to detect any data corruption automatically." Not a deep interview topic.</p>
+                    
+                    <h3>Why It Matters</h3>
+                    <ul>
+                        <li><strong>Prevents corruption:</strong> If a file gets damaged during transfer or storage, Git notices because the checksum won't match.</li>
+                        <li><strong>Proves integrity:</strong> You can't secretly change old history – Git will detect it immediately. This makes Git super reliable.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Staging Area and Working Directory -->
+            <section class="topic">
+                <h2>Staging Area and Working Directory</h2>
+                <div class="content">
+                    <p><strong>Working directory</strong> is your normal project folder where you edit files every day. <strong>Staging area</strong> is a special "preview zone" inside Git where you pick exactly which changes to save next.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p><strong>Working directory:</strong> Your everyday files (like <code>app.js</code>, <code>style.css</code>). Changes here are "dirty" until you tell Git about them.</p>
+                    <p><strong>Staging area:</strong> Like a shopping cart – you <code>git add</code> files here to say "these changes are ready to commit".</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know both. This is core Git workflow – interviews test <code>git status</code> output understanding.</p>
+                    
+                    <h3>How They Connect (3 Zones)</h3>
+                    <pre><code>Working Directory → Staging Area → Repository (.git folder)
+     (edit here)     (git add)         (git commit)</code></pre>
+                    
+                    <ul>
+                        <li>Edit in <strong>working dir</strong> → <code>git add file.js</code> (moves to staging) → <code>git commit</code> (saves snapshot).</li>
+                        <li><code>git status</code> shows: red=working dir changes, green=staging area ready.</li>
+                    </ul>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Zone</th>
+                                <th>What it holds</th>
+                                <th>Commands to check/fill</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Working Directory</strong></td>
+                                <td>Your current editable files</td>
+                                <td><code>git status</code> (red files), edit freely</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Staging Area</strong></td>
+                                <td>Changes picked for next commit</td>
+                                <td><code>git add file.js</code>, <code>git status</code> (green)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Repository</strong></td>
+                                <td>Permanent history (commits)</td>
+                                <td><code>git log</code>, <code>git commit</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Depth for fresher:</strong> Practice this flow daily. Know: "Staging lets you commit only wanted changes, not everything."</p>
+                </div>
+            </section>
+
+            <!-- Version Control Software -->
+            <section class="topic">
+                <h2>Version Control Software</h2>
+                <div class="content">
+                    <p>Version control software is a tool that tracks every change made to your code files over time, so you can see history, go back to old versions, and work safely with teams.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>Think of it like <strong>Google Docs history</strong> but for code: it saves every edit, who did it, and when, so you never lose work or overwrite someone else's changes.</p>
+                    <p>Git is the most popular version control software today.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know basics. Be able to say: "Version control tracks code changes like save points in a game." Important for all interviews.</p>
+                    
+                    <h3>Why It's Useful</h3>
+                    <ul>
+                        <li><strong>No more file copies:</strong> Instead of <code>project-v1</code>, <code>project-v2</code>, it keeps one folder with full history inside.</li>
+                        <li><strong>Team safety:</strong> Multiple people edit the same code without clashing; it merges changes automatically or shows conflicts.</li>
+                        <li><strong>Fix mistakes fast:</strong> Broke something? Go back to yesterday's version in seconds.</li>
+                    </ul>
+                    
+                    <p><strong>Depth for fresher:</strong> Know these 3 benefits. Enough to answer "What is version control? Why use Git?"</p>
+                </div>
+            </section>
+
+            <!-- Merge Conflict -->
+            <section class="topic">
+                <h2>Merge Conflict</h2>
+                <div class="content">
+                    <p>A merge conflict happens when Git cannot automatically combine changes from two branches because they both edited the <strong>same part</strong> of the same file differently. Git stops and asks you to choose which change to keep.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>You and your teammate both change line 10 of <code>app.js</code> in separate branches.</p>
+                    <p>When merging, Git says: "I don't know – your 'Hello' or teammate's 'Hi'? Fix it manually."</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know. Common interview question: "How do you resolve merge conflicts?" Practice this once.</p>
+                    
+                    <h3>How It Looks (Conflict Markers)</h3>
+                    <p>Git marks the problem in your file like this:</p>
+                    <pre><code><<<<<<< HEAD (your branch)
+Hello World!
+=======
+Hi everyone! (teammate's branch)
+>>>>>>> feature-branch</code></pre>
+                    
+                    <p>Edit to keep one version (or mix both), remove markers, then <code>git add</code> and <code>git commit</code>.</p>
+                    
+                    <h3>Why Conflicts Happen</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cause</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Same line edited</strong></td>
+                                <td>Both change line 5 differently</td>
+                            </tr>
+                            <tr>
+                                <td><strong>One deletes, one edits</strong></td>
+                                <td>You delete <code>file.js</code>, teammate adds to it</td>
+                            </tr>
+                            <tr>
+                                <td><strong>File renamed</strong></td>
+                                <td>Different names for same file</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Depth for fresher:</strong> Know the fix steps: <code>git status</code> (see conflicted files) → edit file → <code>git add</code> → <code>git commit</code>.</p>
+                </div>
+            </section>
+
+            <!-- GitHub -->
+            <section class="topic">
+                <h2>What is GitHub?</h2>
+                <div class="content">
+                    <p>GitHub is a website (cloud platform) that hosts Git repositories online, making it easy for teams to share code, collaborate, and work together remotely. It is built on top of Git but adds web features like pull requests and issue tracking.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>Git = software on your computer for saving code versions locally.</p>
+                    <p>GitHub = online home for your Git repos, where you upload code (<code>git push</code>) and others can download (<code>git clone</code>), comment, and contribute.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know the difference. Interviews ask: "Git vs GitHub?" Answer: "Git tracks changes locally; GitHub hosts/shares repos online."</p>
+                    
+                    <h3>Key Uses for You (Fresher)</h3>
+                    <ul>
+                        <li><strong>Show projects:</strong> Put your portfolio code on GitHub – recruiters check it during placements.</li>
+                        <li><strong>Team work:</strong> Companies use it for real projects (fork, pull request, merge).</li>
+                        <li><strong>Free hosting:</strong> Public repos are free; private ones too for students.</li>
+                    </ul>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Git</th>
+                                <th>GitHub</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Runs on</strong></td>
+                                <td>Your computer</td>
+                                <td>Website/cloud</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Main job</strong></td>
+                                <td>Track changes locally</td>
+                                <td>Share, collaborate online</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Commands</strong></td>
+                                <td><code>commit</code>, <code>branch</code></td>
+                                <td>Web buttons + Git commands</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Depth for fresher:</strong> Create 2-3 repos now. Practice clone/push. Essential for resumes/interviews.</p>
+                </div>
+            </section>
+
+            <!-- Cloud Hosting Service -->
+            <section class="topic">
+                <h2>Cloud Hosting Service</h2>
+                <div class="content">
+                    <p>A cloud hosting service is a type of web hosting that runs your website or app on virtual servers spread across many computers in the cloud, instead of one single physical server.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>Traditional hosting = one computer holds everything (if it breaks, your site is down).</p>
+                    <p>Cloud hosting = many computers share the work (one fails? Others keep going). Like Netflix using multiple data centers worldwide.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Basic awareness only. Relates to GitHub (which is a cloud service for code repos). Not deep for interviews.</p>
+                    
+                    <h3>Why It's Useful (GitHub Context)</h3>
+                    <ul>
+                        <li><strong>No downtime:</strong> Traffic spikes? Cloud adds more servers automatically.</li>
+                        <li><strong>Pay less:</strong> Only pay for what you use, scale up/down easily.</li>
+                        <li>GitHub uses cloud hosting to store millions of repos reliably.</li>
+                    </ul>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Example</th>
+                                <th>Best for</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Traditional</strong></td>
+                                <td>Single server</td>
+                                <td>Small/simple sites</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cloud</strong></td>
+                                <td>AWS, Google Cloud, GitHub</td>
+                                <td>Teams, big apps, always-on</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Host Repositories -->
+            <section class="topic">
+                <h2>Hosting Repositories</h2>
+                <div class="content">
+                    <p>Hosting repositories means storing your Git repositories (project folders + history) on a remote server like GitHub, so you and your team can access them from anywhere with internet.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p><strong>Local repo:</strong> Only on your laptop – good for solo work, but disappears if laptop breaks.</p>
+                    <p><strong>Hosted repo:</strong> On GitHub/GitLab servers (cloud) – safe backup + team sharing. Everyone clones the same repo.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know. Interviews ask: "How do you share code with team?" Answer: "Host repo on GitHub, use clone/push/pull."</p>
+                    
+                    <h3>How It Works</h3>
+                    <ol>
+                        <li>Create repo on <strong>GitHub</strong> (web button).</li>
+                        <li>Connect local repo: <code>git remote add origin [github-url]</code>.</li>
+                        <li>Upload: <code>git push origin main</code> (your code goes to cloud).</li>
+                        <li>Team downloads: <code>git clone [github-url]</code>.</li>
+                    </ol>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Local Repo</th>
+                                <th>Hosted Repo (GitHub)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>On your PC</strong></td>
+                                <td><strong>On cloud servers</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Solo work</strong></td>
+                                <td><strong>Team collaboration</strong></td>
+                            </tr>
+                            <tr>
+                                <td><code>git init</code></td>
+                                <td><code>git push</code> to upload</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Depth for fresher:</strong> Practice this exact flow (remote add → push). Put 2-3 projects on GitHub for placements.</p>
+                </div>
+            </section>
+
+            <!-- Pull Requests -->
+            <section class="topic">
+                <h2>Pull Requests</h2>
+                <div class="content">
+                    <p>Pull requests (PRs) are a GitHub feature where you propose changes from your feature branch to be reviewed and merged into the main branch by your team. They create a web page for discussion, code review, and approval before changes go live.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>You finish work on <code>feature-login</code> branch and push it to GitHub.</p>
+                    <p>Create PR: "Please pull my login changes into main after review." Team comments, suggests fixes, then approves/merges.</p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know. Companies ask: "Explain pull request workflow." Practice creating one on GitHub.</p>
+                    
+                    <h3>Why PRs are Useful</h3>
+                    <ul>
+                        <li><strong>Code review:</strong> Team spots bugs, suggests better code before merging.</li>
+                        <li><strong>Discussion space:</strong> Comment on specific lines, link issues, add tests.</li>
+                        <li><strong>Safe merging:</strong> Only approved changes enter main branch.</li>
+                    </ul>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Step</th>
+                                <th>Command/Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1. Work on branch</td>
+                                <td><code>git checkout -b feature-login</code></td>
+                            </tr>
+                            <tr>
+                                <td>2. Push to GitHub</td>
+                                <td><code>git push origin feature-login</code></td>
+                            </tr>
+                            <tr>
+                                <td>3. Create PR</td>
+                                <td>GitHub web button: "Compare & pull request"</td>
+                            </tr>
+                            <tr>
+                                <td>4. Review & merge</td>
+                                <td>Team approves → Merge button</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Depth for fresher:</strong> Practice full flow on a sample repo. Essential for team interviews.</p>
+                </div>
+            </section>
+
+            <!-- Git Commands -->
+            <section class="topic">
+                <h2>Essential Git Commands</h2>
+                <div class="content">
+                    <p>Here are detailed explanations of essential Git commands, in the order you typically use them. Each includes <strong>purpose</strong>, <strong>when to use</strong>, <strong>example</strong>, and <strong>fresher depth priority</strong>.</p>
+                    
+                    <h3>Setup Commands</h3>
+                    
+                    <h4>git init</h4>
+                    <p><strong>Purpose:</strong> Creates a new empty Git repository in your current folder.</p>
+                    <p><strong>When:</strong> Starting a fresh project from scratch.</p>
+                    <p><strong>Example:</strong></p>
+                    <pre><code>mkdir my-project
+cd my-project
+git init</code></pre>
+                    <p>Creates <code>.git</code> folder (hidden) that tracks everything.</p>
+                    <p><strong>Depth for fresher:</strong> Must know. First command for new projects.</p>
+                    
+                    <h4>git clone [url]</h4>
+                    <p><strong>Purpose:</strong> Downloads a complete copy of a remote repository (GitHub) to your computer.</p>
+                    <p><strong>When:</strong> Joining a team project or getting your own GitHub repo locally.</p>
+                    <p><strong>Example:</strong> <code>git clone https://github.com/user/my-project.git</code></p>
+                    <p>Creates folder <code>my-project</code> with all history/branches.</p>
+                    <p><strong>Depth for fresher:</strong> Must know. How you start working on company code.</p>
+                    
+                    <h3>Daily Workflow Commands</h3>
+                    
+                    <h4>git status</h4>
+                    <p><strong>Purpose:</strong> Shows what's changed (working dir vs staging vs last commit). Color-coded!</p>
+                    <p><strong>When:</strong> Always before <code>add</code> or <code>commit</code> – your Git dashboard.</p>
+                    <p><strong>Example output:</strong></p>
+                    <pre><code>Changes not staged (red): file.js
+Changes staged (green): index.html</code></pre>
+                    <p><strong>Depth for fresher:</strong> Master this. Run it 20x/day. Interviews test reading output.</p>
+                    
+                    <h4>git add [file]</h4>
+                    <p><strong>Purpose:</strong> Moves changes from working directory → staging area (shopping cart).</p>
+                    <p><strong>When:</strong> Ready to save specific files (not everything).</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li><code>git add file.js</code> (one file)</li>
+                        <li><code>git add .</code> (all changes)</li>
+                    </ul>
+                    <p><strong>Depth for fresher:</strong> Must know. Core of "selective commit".</p>
+                    
+                    <h4>git commit -m "message"</h4>
+                    <p><strong>Purpose:</strong> Saves staging area snapshot to repository history permanently.</p>
+                    <p><strong>When:</strong> After <code>git add</code>, when changes are tested/working.</p>
+                    <p><strong>Example:</strong> <code>git commit -m "Add user login feature"</code></p>
+                    <p>Creates save point with message + timestamp + your name.</p>
+                    <p><strong>Depth for fresher:</strong> Must know. <code>-m</code> flag is interview favorite.</p>
+                    
+                    <h3>Team/Remote Commands</h3>
+                    
+                    <h4>git push origin main</h4>
+                    <p><strong>Purpose:</strong> Uploads your local commits to remote repository (GitHub).</p>
+                    <p><strong>When:</strong> Finished feature, want to share/backup online.</p>
+                    <p><strong>Full flow:</strong> <code>git add . → git commit -m "msg" → git push origin main</code></p>
+                    <p><strong>Depth for fresher:</strong> Must know. How recruiters see your code.</p>
+                    
+                    <h4>git pull origin main</h4>
+                    <p><strong>Purpose:</strong> Downloads + merges latest changes from remote to your local repo.</p>
+                    <p><strong>When:</strong> Before starting work (get teammate's updates), avoid conflicts.</p>
+                    <p><strong>What it does:</strong> <code>git fetch</code> + <code>git merge</code> combined.</p>
+                    <p><strong>Depth for fresher:</strong> Must know. Run daily: <code>git pull</code> before coding.</p>
+                    
+                    <h4>git fetch origin</h4>
+                    <p><strong>Purpose:</strong> Downloads remote changes but doesn't merge – lets you preview first.</p>
+                    <p><strong>When:</strong> Want to see what's new without auto-merging (safer than pull).</p>
+                    <p><strong>Next step:</strong> <code>git log origin/main</code> (see changes) → decide to merge.</p>
+                    <p><strong>Depth for fresher:</strong> Basic awareness. Use <code>pull</code> mostly; fetch for advanced control.</p>
+                    
+                    <h3>Complete Beginner Workflow</h3>
+                    <pre><code>1. git clone https://github.com/team/project.git
+2. git status          # Check daily
+3. (edit files)
+4. git add .
+5. git commit -m "msg"
+6. git push origin main
+7. git pull origin main  # Before next session</code></pre>
+                    
+                    <p><strong>Practice this exact sequence 5x</strong> with a test repo. Covers 90% of fresher Git needs.</p>
+                    
+                    <p><strong>Interview ready?</strong> Yes – these 8 commands handle everything from solo projects to team PRs.</p>
+                </div>
+            </section>
+
+            <!-- Git commit -m flag -->
+            <section class="topic">
+                <h2>Understanding the -m Flag</h2>
+                <div class="content">
+                    <p><code>git commit -m "message"</code>: The <code>-m</code> flag lets you add a short description directly in one command, without opening a text editor.</p>
+                    
+                    <h3>Detailed Explanation</h3>
+                    <p><strong>Purpose:</strong> Saves staged changes + adds a message describing what you did.</p>
+                    <p><strong>Without -m:</strong> Git opens editor (Vim/Notepad) for message.</p>
+                    <p><strong>With -m:</strong> Quick one-liner: <code>git commit -m "Fix login bug"</code></p>
+                    
+                    <h3>Examples</h3>
+                    <pre><code>git add .
+git commit -m "Add user authentication"     # Short message
+
+git commit -m "Update README
+  - Add installation steps
+  - Fix typos"                             # Multi-line</code></pre>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know. 95% of commits use <code>-m</code>. Interviews expect perfect messages.</p>
+                </div>
+            </section>
+
+            <!-- Fork -->
+            <section class="topic">
+                <h2>What is a Fork?</h2>
+                <div class="content">
+                    <p>A fork is your personal copy of someone else's GitHub repository, so you can make changes safely without affecting the original.</p>
+                    
+                    <h3>Detailed Explanation</h3>
+                    <p><strong>Purpose:</strong> Copy any public GitHub repo to your account to experiment/contribute.</p>
+                    
+                    <h3>Workflow</h3>
+                    <ol>
+                        <li>GitHub button: "Fork" → your copy appears in your repos.</li>
+                        <li><code>git clone your-username/original-repo</code> (your fork).</li>
+                        <li>Make changes, <code>git push</code> to <strong>your fork</strong>.</li>
+                        <li>Create <strong>Pull Request</strong> from your fork → original repo owner reviews.</li>
+                    </ol>
+                    
+                    <h3>Simple Analogy</h3>
+                    <p>Fork = photocopy of a library book. Edit your copy freely, then propose changes back to original.</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Without Fork</th>
+                                <th>With Fork</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Can't change others' repo</td>
+                                <td>Safe personal copy</td>
+                            </tr>
+                            <tr>
+                                <td>Direct push (only own repos)</td>
+                                <td>PR to contribute</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know. "Fork → clone → change → PR" is standard open-source contribution flow. Put on resume.</p>
+                    
+                    <p><strong>Pro tip:</strong> For placements, fork company repos during hackathons, contribute via PR – shows initiative!</p>
+                </div>
+            </section>
+
+            <!-- .gitignore -->
+            <section class="topic">
+                <h2>What is .gitignore?</h2>
+                <div class="content">
+                    <p><strong>.gitignore</strong> is a special text file that tells Git to ignore certain files and folders, so they never get tracked or uploaded to your repository.</p>
+                    
+                    <h3>Simple Meaning</h3>
+                    <p>Think of it as a "do not touch" list for Git. Files like <code>node_modules/</code>, <code>.env</code> (secrets), <code>*.log</code>, or <code>dist/</code> stay on your computer but disappear from <code>git status</code> and commits.</p>
+                    <p>Create it in your project root: <code>touch .gitignore</code>, then add lines like <code>node_modules/</code></p>
+                    
+                    <p><strong>Depth for fresher:</strong> Must know. Every project needs one. Interviews ask: "What files do you put in .gitignore?"</p>
+                    
+                    <h3>Common Entries (Copy-Paste Ready)</h3>
+                    <pre><code># Dependencies
+node_modules/
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# Builds
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db</code></pre>
+                    
+                    <h3>How to Use</h3>
+                    <ol>
+                        <li>Create <code>.gitignore</code> file</li>
+                        <li>Add patterns (one per line)</li>
+                        <li><code>git add .gitignore && git commit -m "Add gitignore"</code></li>
+                        <li>For already-tracked files: <code>git rm --cached file.txt</code></li>
+                    </ol>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Without .gitignore</th>
+                                <th>With .gitignore</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>git status</code> shows 10,000 node_modules files</td>
+                                <td>Clean: only your code</td>
+                            </tr>
+                            <tr>
+                                <td>Repo = 2GB (bloated)</td>
+                                <td>Repo = 5MB (clean)</td>
+                            </tr>
+                            <tr>
+                                <td>Secrets uploaded accidentally</td>
+                                <td>Safe [.env ignored]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p><strong>Pro tip:</strong> Use <a href="https://gitignore.io" target="_blank">gitignore.io</a> – type "Node,VSCode" → auto-generates perfect .gitignore for your stack. Essential for clean GitHub repos in placements!</p>
+                </div>
+            </section>
+
+            <!-- Git vs GitHub Comparison -->
+            <section class="topic">
+                <h2>Git vs GitHub - Complete Comparison</h2>
+                <div class="content">
+                    <p>It is common to confuse Git with GitHub, but they serve different purposes:</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Git</th>
+                                <th>GitHub</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Type</strong></td>
+                                <td>Version Control Software</td>
+                                <td>Cloud Hosting Service</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Scope</strong></td>
+                                <td>Installed locally on your computer</td>
+                                <td>Web-based platform</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Function</strong></td>
+                                <td>Tracks changes, manages history, handles branching</td>
+                                <td>Hosts repositories, facilitates team collaboration, Pull Requests</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Usage</strong></td>
+                                <td>Command line or GUI client (offline capable)</td>
+                                <td>Website interface (requires internet)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <!-- QUESTIONS SECTION -->
+    <div id="questions" class="section">
+        <div class="theory-card">
+            <h1>❓ 40 Git & GitHub Interview Questions</h1>
+            <p>Below are 40 carefully curated Git & GitHub interview questions with detailed answers and code examples.</p>
+
+            <div class="search-container">
+                <input type="text" id="search" placeholder="🔍 Search questions..." onkeyup="filterQuestions()">
+            </div>
+
+            <div id="questions-list"></div>
+        </div>
+    </div>
+
+    </div>
+
+    <script>
+        // Theme Toggle Function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+
+            // Update button text and icon
+            const icon = document.getElementById('theme-icon');
+            const text = document.getElementById('theme-text');
+
+            if (newTheme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        }
+
+        // Initialize theme button on page load
+        window.addEventListener('DOMContentLoaded', function () {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            const icon = document.getElementById('theme-icon');
+            const text = document.getElementById('theme-text');
+
+            if (currentTheme === 'dark') {
+                icon.textContent = '☀️';
+                text.textContent = 'Light';
+            } else {
+                icon.textContent = '🌙';
+                text.textContent = 'Dark';
+            }
+        });
+    </script>
+
+    <script src="app.js"></script>
+
+    <button id="scrollToTop" class="scroll-to-top">↑</button>
+
+    <script>
+        // Get the button
+        const scrollBtn = document.getElementById('scrollToTop');
+
+        // Show button when user scrolls down 300px
+        window.addEventListener('scroll', function () {
+            if (window.pageYOffset > 300) {
+                scrollBtn.classList.add('show');
+            } else {
+                scrollBtn.classList.remove('show');
+            }
+        });
+
+        // Scroll to top when clicked
+        scrollBtn.addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+
+</body>
+
+</html>
